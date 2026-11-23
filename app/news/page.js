@@ -1,11 +1,12 @@
 import Link from "next/link";
 import PlaceholderBlock from "@/components/PlaceholderBlock";
 import { news } from "@/lib/data";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "뉴스/공지사항 | 오산시 수영연맹",
+export const metadata = pageMetadata({
+  title: "뉴스/공지사항",
   description: "오산시 수영연맹 공지사항 및 소식",
-};
+});
 
 function formatDate(dateStr) {
   const [y, m, d] = dateStr.split("-");

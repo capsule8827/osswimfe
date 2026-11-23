@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import PlaceholderBlock from "@/components/PlaceholderBlock";
 import { competitions, getCompetitionById, EXTERNAL_APPLY_URL } from "@/lib/data";
+import { pageMetadata } from "@/lib/seo";
 
 function formatDate(dateStr) {
   const [y, m, d] = dateStr.split("-");
@@ -19,13 +20,10 @@ export async function generateMetadata({ params }) {
   const competition = getCompetitionById(id);
 
   if (!competition) {
-    return { title: "대회 정보 없음 | 오산시 수영연맹" };
+    return pageMetadata({ title: "대회 정보 없음", description: "요청하신 대회 정보를 찾을 수 없습니다." });
   }
 
-  return {
-    title: `${competition.title} | 오산시 수영연맹`,
-    description: competition.summary,
-  };
+  return pageMetadata({ title: competition.title, description: competition.summary });
 }
 
 function SectionTitle({ children }) {

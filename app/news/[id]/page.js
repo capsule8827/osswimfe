@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import PlaceholderBlock from "@/components/PlaceholderBlock";
 import { getNewsById } from "@/lib/data";
 import { incrementNewsViews } from "@/lib/kv";
+import { pageMetadata } from "@/lib/seo";
 
 // 조회수는 매 요청마다 증가해야 하므로 정적 생성 없이 항상 블로킹 렌더링한다.
 export const instant = false;
@@ -12,13 +13,10 @@ export async function generateMetadata({ params }) {
   const item = getNewsById(id);
 
   if (!item) {
-    return { title: "공지사항 정보 없음 | 오산시 수영연맹" };
+    return pageMetadata({ title: "공지사항 정보 없음", description: "요청하신 공지사항을 찾을 수 없습니다." });
   }
 
-  return {
-    title: `${item.title} | 오산시 수영연맹`,
-    description: item.summary,
-  };
+  return pageMetadata({ title: item.title, description: item.summary });
 }
 
 function formatDate(dateStr) {

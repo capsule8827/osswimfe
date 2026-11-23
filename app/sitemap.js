@@ -1,4 +1,4 @@
-import { competitions } from "@/lib/data";
+import { competitions, news } from "@/lib/data";
 
 const BASE_URL = "https://osswimfe.vercel.app";
 const LAST_MODIFIED = "2026-11-16";
@@ -15,5 +15,10 @@ export default function sitemap() {
     lastModified: LAST_MODIFIED,
   }));
 
-  return [...staticRoutes, ...competitionRoutes];
+  const newsRoutes = news.map((item) => ({
+    url: `${BASE_URL}/news/${item.id}`,
+    lastModified: item.date,
+  }));
+
+  return [...staticRoutes, ...competitionRoutes, ...newsRoutes];
 }

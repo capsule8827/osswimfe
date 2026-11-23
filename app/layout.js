@@ -2,10 +2,18 @@ import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { SITE_TITLE, pageMetadata } from "@/lib/seo";
+
+const SITE_URL = "https://osswimfe.vercel.app";
+const SITE_DESCRIPTION = "오산시 수영연맹 공식 홈페이지 - 대회일정, 경기결과, 공지사항, 연맹소개";
 
 export const metadata = {
-  title: "오산시 수영연맹",
-  description: "오산시 수영연맹 공식 홈페이지 - 대회일정, 공지사항, 연맹소개",
+  metadataBase: new URL(SITE_URL),
+  ...pageMetadata({ title: SITE_TITLE, description: SITE_DESCRIPTION }),
+  title: {
+    default: SITE_TITLE,
+    template: `%s | ${SITE_TITLE}`,
+  },
   other: {
     "naver-site-verification": "8e6fd78fbf19622f9aa7705a73a1610324b089cf",
   },

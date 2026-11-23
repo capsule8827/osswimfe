@@ -1,9 +1,10 @@
 import PlaceholderBlock from "@/components/PlaceholderBlock";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "소개 | 오산시 수영연맹",
+export const metadata = pageMetadata({
+  title: "소개",
   description: "오산시 수영연맹 소개, 비전, 조직도",
-};
+});
 
 const ORG_CHART = [
   { role: "회장", name: "김ㅇ현" },

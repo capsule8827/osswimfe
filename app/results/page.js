@@ -1,9 +1,10 @@
 import PlaceholderBlock from "@/components/PlaceholderBlock";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "경기결과 | 오산시 수영연맹",
+export const metadata = pageMetadata({
+  title: "경기결과",
   description: "오산시 수영연맹 대회 경기결과 및 종합점수 안내",
-};
+});
 
 const RESULTS = [
   {

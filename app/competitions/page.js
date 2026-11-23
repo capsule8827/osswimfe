@@ -1,11 +1,12 @@
 import PlaceholderBlock from "@/components/PlaceholderBlock";
 import CompetitionCard from "@/components/CompetitionCard";
 import { competitions } from "@/lib/data";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "대회일정 | 오산시 수영연맹",
+export const metadata = pageMetadata({
+  title: "대회일정",
   description: "오산시 수영연맹 대회 일정 안내",
-};
+});
 
 export default function CompetitionsPage() {
   return (
