@@ -14,6 +14,9 @@ export const metadata = {
     default: SITE_TITLE,
     template: `%s | ${SITE_TITLE}`,
   },
+  verification: {
+    google: "5LrCKcM0MKq2tdeKzzPEJDseZHonW-jKN0S2dXBizsk",
+  },
   other: {
     "naver-site-verification": "8e6fd78fbf19622f9aa7705a73a1610324b089cf",
   },
