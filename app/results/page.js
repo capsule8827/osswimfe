@@ -8,19 +8,19 @@ export const metadata = pageMetadata({
 
 const RESULTS = [
   {
-    title: "제1회 오산시수영연맹회장배 수영대회 - 학생부 경기결과",
+    title: "2026 오산시수영연맹회장배 전국마스터즈수영대회 - 학생부 경기결과",
     href: "/docs/results-student-final.pdf",
   },
   {
-    title: "제1회 오산시수영연맹회장배 수영대회 - 학생부 종합점수",
+    title: "2026 오산시수영연맹회장배 전국마스터즈수영대회 - 학생부 종합점수",
     href: "/docs/results-student-score.pdf",
   },
   {
-    title: "제1회 오산시수영연맹회장배 수영대회 - 성인부 경기결과",
+    title: "2026 오산시수영연맹회장배 전국마스터즈수영대회 - 성인부 경기결과",
     href: "/docs/results-adult-final.pdf",
   },
   {
-    title: "제1회 오산시수영연맹회장배 수영대회 - 성인부 종합점수",
+    title: "2026 오산시수영연맹회장배 전국마스터즈수영대회 - 성인부 종합점수",
     href: "/docs/results-adult-score.pdf",
   },
   {
