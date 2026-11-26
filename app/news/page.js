@@ -61,14 +61,26 @@ export default function NewsPage() {
                   {content}
                 </Link>
                 {item.attachment && (
-                  <a
-                    href={item.attachment.href}
-                    download
-                    className="mt-4 inline-flex items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-sm font-bold text-black transition-colors hover:bg-brand-dark"
-                  >
-                    {item.attachment.label}
-                    <span aria-hidden="true">↓</span>
-                  </a>
+                  <div className="mt-4 flex flex-wrap gap-3">
+                    {item.attachment.previewable && (
+                      <a
+                        href={item.attachment.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 rounded-full border border-black/15 px-5 py-2.5 text-sm font-bold text-black transition-colors hover:border-brand hover:text-brand-strong"
+                      >
+                        미리보기
+                      </a>
+                    )}
+                    <a
+                      href={item.attachment.href}
+                      download
+                      className="inline-flex items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-sm font-bold text-black transition-colors hover:bg-brand-dark"
+                    >
+                      {item.attachment.label}
+                      <span aria-hidden="true">↓</span>
+                    </a>
+                  </div>
                 )}
               </li>
             );
